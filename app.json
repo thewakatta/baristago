@@ -31,6 +31,12 @@
       "expo-router",
       "expo-font"
     ],
-    "scheme": "baristago"
+    "scheme": "baristago",
+    "extra": {
+      "eas": {
+        "projectId": "f20ee40d-766c-4d0a-a1fa-e4d4a2d02dc5"
+      }
+    },
+    "owner": "the_wakatta"
   }
 }
