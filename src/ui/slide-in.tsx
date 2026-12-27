@@ -1,6 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Animated, Easing, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Easing, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { NO_SCROLL } from './kit';
+
+// Browsers only put coordinates on the touch itself, not on the event.
+const spot = ({ nativeEvent: e }: GestureResponderEvent) => { const t = e.changedTouches?.[0] ?? e; return { x: t.pageX, y: t.pageY }; };
 
 /** Slides its content up into place, like the next video in a feed. Optionally listens for a swipe up. */
 export function SlideIn({ children, style, onSwipeUp }: { children: ReactNode; style?: StyleProp<ViewStyle>; onSwipeUp?: () => void }) {
@@ -14,13 +17,14 @@ export function SlideIn({ children, style, onSwipeUp }: { children: ReactNode; s
       <View
         // The browser would otherwise claim the swipe for scrolling and cancel it.
         style={[style, onSwipeUp && NO_SCROLL]}
-        onTouchStart={onSwipeUp && ((e) => { from.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; })}
+        onTouchStart={onSwipeUp && ((e) => { from.current = spot(e); })}
         onTouchEnd={onSwipeUp && ((e) => {
           const a = from.current;
           from.current = null;
           if (!a) return;
-          const up = a.y - e.nativeEvent.pageY;
-          if (up > 60 && up > Math.abs(a.x - e.nativeEvent.pageX)) onSwipeUp();
+          const b = spot(e);
+          const up = a.y - b.y;
+          if (up > 60 && up > Math.abs(a.x - b.x)) onSwipeUp();
         })}>
         {children}
       </View>
