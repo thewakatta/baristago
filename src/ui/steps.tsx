@@ -28,7 +28,7 @@ function useTicker(running: boolean, step: (dt: number) => void) {
 }
 
 /** Art shrinks on short phones so the buttons stay on screen. */
-const useArtSize = (max: number, rest: number) => Math.max(110, Math.min(max, useWindowDimensions().height - rest));
+export const useArtSize = (max: number, rest: number) => Math.max(110, Math.min(max, useWindowDimensions().height - rest));
 
 export function Gauge({ tool, blind, onDone, compact }: { tool: Tool; blind?: boolean; onDone: Done; compact?: boolean }) {
   const { t } = useGame();

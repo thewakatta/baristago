@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Easing, View, type StyleProp, type ViewStyle } from 'react-native';
+import { NO_SCROLL } from './kit';
 
 /** Slides its content up into place, like the next video in a feed. Optionally listens for a swipe up. */
 export function SlideIn({ children, style, onSwipeUp }: { children: ReactNode; style?: StyleProp<ViewStyle>; onSwipeUp?: () => void }) {
@@ -11,7 +12,8 @@ export function SlideIn({ children, style, onSwipeUp }: { children: ReactNode; s
   return (
     <Animated.View style={{ flexGrow: 1, opacity: p, transform: [{ translateY: p.interpolate({ inputRange: [0, 1], outputRange: [90, 0] }) }] }}>
       <View
-        style={style}
+        // The browser would otherwise claim the swipe for scrolling and cancel it.
+        style={[style, onSwipeUp && NO_SCROLL]}
         onTouchStart={onSwipeUp && ((e) => { from.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY }; })}
         onTouchEnd={onSwipeUp && ((e) => {
           const a = from.current;

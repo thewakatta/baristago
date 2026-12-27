@@ -10,7 +10,7 @@ import type { Result, Step } from '../../lib/types';
 import { ArtView } from '../../ui/art';
 import { Bar, Btn, C, IconBtn, Stars, T } from '../../ui/kit';
 import { GoalsDone, Page } from '../../ui/screen';
-import { StepView } from '../../ui/steps';
+import { StepView, useArtSize } from '../../ui/steps';
 
 const leave = () => router.replace('/');
 
@@ -38,6 +38,7 @@ function Player({ lesson }: { lesson: (typeof LESSONS)[number] }) {
   const scores = useRef<number[]>([]);
   const gains = useRef<Gain[]>([]);
   const step = lesson.steps[i];
+  const artSize = useArtSize(270, 400);
 
   const onDone = useCallback((r: Result) => { if (r.score >= 0.99) sfx.good(); else sfx.bad(); setRes(r); }, []);
 
@@ -104,7 +105,7 @@ function Player({ lesson }: { lesson: (typeof LESSONS)[number] }) {
       }>
       {step.k === 'info' ? (
         <SlideIn key={i} onSwipeUp={next} style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 14 }}>
-          <ArtView art={step.art} size={270} />
+          <ArtView art={step.art} size={artSize} />
           <T b s={28} center>{t(step.title)}</T>
           <T s={19} c={C.soft} center>{t(step.body)}</T>
           <T b s={15} c={C.offInk} center style={{ marginTop: 10 }}>{t({ en: 'Swipe up to go on', tr: 'Devam etmek için yukarı kaydır' })}</T>
