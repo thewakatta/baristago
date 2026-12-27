@@ -1,0 +1,11 @@
+# Publishes the web app to its expo.app address on every push to main.
+name: Deploy web
+on:
+  push:
+    branches: ['main']
+jobs:
+  deploy_web:
+    name: Deploy web
+    type: deploy
+    params:
+      prod: true
