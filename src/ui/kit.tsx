@@ -4,9 +4,9 @@ import Svg, { Path } from 'react-native-svg';
 import { sfx } from '../lib/sfx';
 
 export const C = {
-  bg: '#D9EEF0', tile: '#C6E3E6', card: '#FFFFFF', ink: '#2B1610', soft: '#6B5048',
-  red: '#E4472B', redD: '#A92E17', teal: '#0B7F8A', tealD: '#06565E', gold: '#FFC02E', goldD: '#C98A00',
-  green: '#1F8A4C', greenD: '#12602F', greenBg: '#D6F3DF', redBg: '#FFE0D9', line: '#B4D5D9', off: '#C9D6D8', offInk: '#5D7175',
+  bg: '#F5E8D6', tile: '#E8D5BB', card: '#FFFBF5', ink: '#2B1610', soft: '#6F5243',
+  main: '#7A4526', mainD: '#4F2912', caramel: '#B3641F', caramelD: '#7E420F', red: '#C4452D', redD: '#93301C', gold: '#FFC02E', goldD: '#C98A00',
+  green: '#5B7F3B', greenD: '#3D5A24', greenBg: '#E3EDCF', redBg: '#FBDDD2', line: '#DBC2A2', off: '#DCCFBF', offInk: '#7A6557',
 };
 
 export function T({ s = 16, b, c = C.ink, center, style, ...p }: TextProps & { s?: number; b?: boolean; c?: string; center?: boolean }) {
@@ -22,7 +22,7 @@ export const INSTANT = Platform.OS === 'web' ? { delayPressIn: 0 } : { unstable_
 export const NO_SCROLL = (Platform.OS === 'web' ? { touchAction: 'none' } : null) as ViewStyle | null;
 
 /** Chunky button that sinks when pressed. */
-export function Btn({ label, onPress, color = C.red, dark = C.redD, ink = '#fff', disabled, onPressIn, onPressOut, style, icon, small }: {
+export function Btn({ label, onPress, color = C.main, dark = C.mainD, ink = '#fff', disabled, onPressIn, onPressOut, style, icon, small }: {
   label: string; onPress?: () => void; color?: string; dark?: string; ink?: string; disabled?: boolean;
   onPressIn?: () => void; onPressOut?: () => void; style?: StyleProp<ViewStyle>; icon?: ReactNode; small?: boolean;
 }) {
@@ -34,7 +34,7 @@ export function Btn({ label, onPress, color = C.red, dark = C.redD, ink = '#fff'
       onPressIn={onPressIn} onPressOut={onPressOut} {...(hold && INSTANT)}
       style={({ pressed }) => [
         k.btn, small && k.small,
-        { backgroundColor: disabled ? C.off : color, borderBottomColor: disabled ? '#AEBEC1' : dark },
+        { backgroundColor: disabled ? C.off : color, borderBottomColor: disabled ? '#BFAE9B' : dark },
         pressed && !disabled && k.down, hold && NO_SCROLL, style,
       ]}>
       {icon}
@@ -53,7 +53,7 @@ export const Bar = ({ p, color = C.green, h = 14 }: { p: number; color?: string;
 
 export const Star = ({ on, size = 22 }: { on: boolean; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24">
-    <Path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.6 6.8-.8z" fill={on ? C.gold : C.off} stroke={on ? C.goldD : '#AEBEC1'} strokeWidth={1.4} strokeLinejoin="round" />
+    <Path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.6 6.8-.8z" fill={on ? C.gold : C.off} stroke={on ? C.goldD : '#BFAE9B'} strokeWidth={1.4} strokeLinejoin="round" />
   </Svg>
 );
 export const Stars = ({ n, size }: { n: number; size?: number }) => (

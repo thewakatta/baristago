@@ -4,14 +4,14 @@ const t = (en: string, tr: string): L => ({ en, tr });
 
 export const COURSE: Chapter[] = [
   {
-    id: 'espresso', title: t('Espresso bar', 'Espresso barı'), color: '#E4472B', dark: '#A92E17',
+    id: 'espresso', title: t('Espresso basics', 'Espresso temelleri'), color: '#7A4526', dark: '#4F2912',
     lessons: [
       {
         id: 'beans', title: t('Meet the bean', 'Çekirdekle tanış'),
         steps: [
           { k: 'info', art: { icon: 'beans' }, title: t('Two beans, two characters', 'İki çekirdek, iki karakter'), body: t('Arabica is aromatic and a little fruity. Robusta is bitter, stronger, and has more caffeine.', 'Arabica aromatik ve hafif meyvemsidir. Robusta daha acı, daha sert ve daha kafeinlidir.') },
           { k: 'quiz', q: t('A guest wants something soft and aromatic. Which bean?', 'Misafir yumuşak ve aromatik bir kahve istiyor. Hangi çekirdek?'), options: [t('Arabica', 'Arabica'), t('Robusta', 'Robusta')], answer: 0, why: t('Arabica gives the softer, more aromatic cup.', 'Arabica daha yumuşak ve aromatik bir fincan verir.') },
-          { k: 'info', art: { tool: 'grind', p: 0.6 }, title: t('Grind right before you brew', 'Demlemeden hemen önce öğüt'), body: t('Ground coffee loses aroma within minutes. Good bars grind each dose fresh.', 'Öğütülmüş kahve dakikalar içinde aroma kaybeder. İyi barlar her dozu taze öğütür.') },
+          { k: 'info', art: { tool: 'grind', p: 0.6 }, title: t('Grind right before you brew', 'Demlemeden hemen önce öğüt'), body: t('Ground coffee loses aroma within minutes. Grind each cup fresh.', 'Öğütülmüş kahve dakikalar içinde aroma kaybeder. Her fincanı taze öğüt.') },
           { k: 'order', q: t('From finest to coarsest grind', 'En inceden en kalına öğütüm'), items: [t('Turkish coffee', 'Türk kahvesi'), t('Espresso', 'Espresso'), t('Pour-over', 'V60 filtre'), t('French press', 'French press')] },
           { k: 'quiz', q: t('When should you grind?', 'Kahveyi ne zaman öğütmelisin?'), options: [t('In the morning, for the whole day', 'Sabah, bütün gün için'), t('Right before brewing', 'Demlemeden hemen önce'), t('The night before', 'Bir gece önce')], answer: 1, why: t('Fresh grounds keep their aroma.', 'Taze öğütülen kahve aromasını korur.') },
         ],
@@ -60,7 +60,7 @@ export const COURSE: Chapter[] = [
     ],
   },
   {
-    id: 'milk', title: t('Milk station', 'Süt istasyonu'), color: '#0B7F8A', dark: '#06565E',
+    id: 'milk', title: t('Milk and foam', 'Süt ve köpük'), color: '#B3641F', dark: '#7E420F',
     lessons: [
       {
         id: 'steam', title: t('Silky milk', 'İpeksi süt'),
@@ -113,7 +113,7 @@ export const COURSE: Chapter[] = [
     ],
   },
   {
-    id: 'slow', title: t('Cezve and filter', 'Cezve ve filtre'), color: '#7A3FA0', dark: '#54286F',
+    id: 'slow', title: t('Cezve and filter', 'Cezve ve filtre'), color: '#8C5A4A', dark: '#5E382C',
     lessons: [
       {
         id: 'cezve', title: t('Turkish coffee', 'Türk kahvesi'),
@@ -136,7 +136,7 @@ export const COURSE: Chapter[] = [
         ],
       },
       {
-        id: 'clean', title: t('Clean bar, kind bar', 'Temiz bar, nazik bar'),
+        id: 'clean', title: t('Clean and kind', 'Temiz ve nazik'),
         steps: [
           { k: 'info', art: { tool: 'stretch', p: 0.1 }, title: t('Wipe, purge, repeat', 'Sil, boşalt, tekrarla'), body: t('Milk dries on the wand in seconds. Wipe it and let out a burst of steam after every jug.', 'Süt çubukta saniyeler içinde kurur. Her sürahiden sonra sil ve biraz buhar ver.') },
           { k: 'quiz', q: t('Half a jug of steamed milk is left. What do you do?', 'Yarım sürahi köpürtülmüş süt kaldı. Ne yaparsın?'), options: [t('Steam it again', 'Tekrar köpürtürüm'), t('Pour it away, use less next time', 'Dökerim, sonra daha az koyarım'), t('Put it back in the bottle', 'Şişeye geri koyarım')], answer: 1, why: t('Reheated milk is unsafe to keep and won’t foam well.', 'Tekrar ısıtılan süt hem sağlıksızdır hem iyi köpürmez.') },

@@ -32,7 +32,7 @@ function Node({ lesson, chapter, i }: { lesson: Lesson; chapter: Chapter; i: num
       <Pressable
         accessibilityRole="button" accessibilityLabel={t(lesson.title)} disabled={!open}
         onPress={() => { sfx.tap(); router.push({ pathname: '/lesson/[id]', params: { id: lesson.id } }); }}
-        style={({ pressed }) => [s.node, { backgroundColor: open ? chapter.color : C.off, borderBottomColor: open ? chapter.dark : '#AEBEC1' }, pressed && { borderBottomWidth: 2, marginTop: 6 }]}>
+        style={({ pressed }) => [s.node, { backgroundColor: open ? chapter.color : C.off, borderBottomColor: open ? chapter.dark : '#BFAE9B' }, pressed && { borderBottomWidth: 2, marginTop: 6 }]}>
         {!open ? <Icon n="lock" size={30} c={C.offInk} /> : stars ? <Icon n="check" size={36} c="#fff" /> : <T b s={30} c="#fff">{i + 1}</T>}
       </Pressable>
       <T b s={16} c={open ? C.ink : C.offInk} center>{t(lesson.title)}</T>
@@ -53,7 +53,7 @@ export default function Learn() {
         <View style={{ flex: 1 }} />
         <View style={s.lang}>
           {(['tr', 'en'] as const).map((l) => (
-            <Pressable key={l} accessibilityRole="button" accessibilityLabel={l === 'tr' ? 'Türkçe' : 'English'} aria-selected={lang === l} onPress={() => setLang(l)} style={[s.langBtn, lang === l && { backgroundColor: C.teal }]}><T b s={15} c={lang === l ? '#fff' : C.soft}>{l.toUpperCase()}</T></Pressable>
+            <Pressable key={l} accessibilityRole="button" accessibilityLabel={l === 'tr' ? 'Türkçe' : 'English'} aria-selected={lang === l} onPress={() => setLang(l)} style={[s.langBtn, lang === l && { backgroundColor: C.caramel }]}><T b s={15} c={lang === l ? '#fff' : C.soft}>{l.toUpperCase()}</T></Pressable>
           ))}
         </View>
       </View>

@@ -77,10 +77,10 @@ export function Gauge({ tool, blind, onDone, compact }: { tool: Tool; blind?: bo
         <View style={[st.needle, { left: pct(v) }]} />
       </View>
       {spec.mode === 'hold'
-        ? <Btn label={t(spec.go)} onPressIn={begin} onPressOut={release} disabled={over} color={C.teal} dark={C.tealD} style={st.big} />
+        ? <Btn label={t(spec.go)} onPressIn={begin} onPressOut={release} disabled={over} color={C.caramel} dark={C.caramelD} style={st.big} />
         : run
           ? <Btn label={t({ en: 'Stop!', tr: 'Dur!' })} onPressIn={end} style={st.big} />
-          : <Btn label={t(spec.go)} onPress={begin} disabled={over} color={C.teal} dark={C.tealD} style={st.big} />}
+          : <Btn label={t(spec.go)} onPress={begin} disabled={over} color={C.caramel} dark={C.caramelD} style={st.big} />}
     </View>
   );
 }

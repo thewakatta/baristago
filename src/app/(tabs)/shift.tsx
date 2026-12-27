@@ -14,19 +14,19 @@ export default function ShiftTab() {
     <Page>
       <View style={{ flexGrow: 1, justifyContent: 'center', gap: 14 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'center' }}>{[1, 4, 7].map((x) => <View key={x} style={{ marginHorizontal: -12 }}><Customer seed={x} mood={0.9} size={130} /></View>)}</View>
-        <T b s={32} center>{t({ en: 'Open the café', tr: 'Kafeyi aç' })}</T>
-        <T s={17} c={C.soft} center>{t({ en: 'Four customers, no recipes on screen. Be quick, but get it right.', tr: 'Dört müşteri var, ekranda tarif yok. Hızlı ol ama doğru yap.' })}</T>
+        <T b s={32} center>{t({ en: 'Coffee hour', tr: 'Kahve saati' })}</T>
+        <T s={17} c={C.soft} center>{t({ en: 'Four friends drop by. No recipes on screen, so make their coffee from memory.', tr: 'Dört arkadaşın uğradı. Ekranda tarif yok, kahvelerini ezberden yap.' })}</T>
         {open ? (
           <>
             <Card>
-              <T b>{t({ en: 'They may order', tr: 'Sipariş edebilirler' })}</T>
+              <T b>{t({ en: 'They may ask for', tr: 'İsteyebilirler' })}</T>
               <T c={C.soft}>{knownDrinks(save).map((d) => t(DRINKS[d].name)).join(', ')}</T>
-              {save.bestShift > 0 && <T b style={{ marginTop: 8 }}>{t({ en: 'Best shift', tr: 'En iyi vardiya' })}: {save.bestShift}%</T>}
+              {save.bestShift > 0 && <T b style={{ marginTop: 8 }}>{t({ en: 'Best coffee hour', tr: 'En iyi kahve saati' })}: {save.bestShift}%</T>}
             </Card>
-            <Btn label={t({ en: 'Start shift', tr: 'Vardiyayı başlat' })} onPress={() => router.push('/play')} />
+            <Btn label={t({ en: 'Open the door', tr: 'Kapıyı aç' })} onPress={() => router.push('/play')} />
           </>
         ) : (
-          <Card><T center>{t({ en: 'Finish “Pull a shot” first. Then you’re ready for customers.', tr: 'Önce “Shot çek” dersini bitir. Sonra müşterilere hazırsın.' })}</T></Card>
+          <Card><T center>{t({ en: 'Finish “Pull a shot” first. Then invite your friends.', tr: 'Önce “Shot çek” dersini bitir. Sonra arkadaşlarını çağır.' })}</T></Card>
         )}
       </View>
     </Page>

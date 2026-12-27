@@ -16,9 +16,9 @@ type Guest = { drink: DrinkId; seed: number; line: number };
 type Served = { score: number; left: boolean };
 
 const LINES: ((d: L) => L)[] = [
-  (d) => ({ en: `Hi! One ${d.en}, please.`, tr: `Merhaba! Bir ${d.tr} lütfen.` }),
-  (d) => ({ en: `${d.en} for me, I’m a bit late.`, tr: `Bana ${d.tr}, biraz acelem var.` }),
-  (d) => ({ en: `Do you make a good ${d.en}?`, tr: `Burada iyi ${d.tr} yapılıyor mu?` }),
+  (d) => ({ en: `Hey! Could you make me a ${d.en}?`, tr: `Selam! Bana bir ${d.tr} yapar mısın?` }),
+  (d) => ({ en: `${d.en} for me! I can’t stay long.`, tr: `Bana ${d.tr}! Çok kalamayacağım.` }),
+  (d) => ({ en: `I saw a ${d.en} video. Can you make one?`, tr: `Bir ${d.tr} videosu izledim. Yapabilir misin?` }),
   (d) => ({ en: `The usual! ${d.en}.`, tr: `Her zamankinden! ${d.tr}.` }),
 ];
 
@@ -112,12 +112,12 @@ function Shift() {
   };
 
   if (end) return (
-    <Page bottom={<Btn label={t({ en: 'Close the café', tr: 'Kafeyi kapat' })} color={C.green} dark={C.greenD} onPress={() => router.replace('/shift')} />}>
+    <Page bottom={<Btn label={t({ en: 'Done', tr: 'Bitti' })} color={C.green} dark={C.greenD} onPress={() => router.replace('/shift')} />}>
       <View style={{ flexGrow: 1, justifyContent: 'center', gap: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'center' }}>{guests.map((x, i) => <View key={i} style={{ marginHorizontal: -8 }}><Customer seed={x.seed} mood={served.current[i].score} size={96} /></View>)}</View>
-        <T b s={32} center>{t({ en: 'Shift over', tr: 'Vardiya bitti' })}</T>
+        <T b s={32} center>{t({ en: 'That was fun!', tr: 'Çok keyifliydi!' })}</T>
         <T b s={60} center c={end.pct >= 80 ? C.green : end.pct >= 50 ? C.goldD : C.red}>{end.pct}%</T>
-        <T s={18} c={C.soft} center>{t({ en: 'customer happiness', tr: 'müşteri memnuniyeti' })}</T>
+        <T s={18} c={C.soft} center>{t({ en: 'happy friends', tr: 'arkadaş mutluluğu' })}</T>
         <T b s={24} c={C.goldD} center>+{end.xp} XP</T>
         <GoalsDone goals={end.goals} />
       </View>
@@ -127,7 +127,7 @@ function Shift() {
   const drink = DRINKS[guest.drink].name;
   const top = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 20, paddingLeft: 6, paddingTop: 6 }}>
-      <IconBtn n="close" label={t({ en: 'Leave shift', tr: 'Vardiyadan çık' })} onPress={() => router.replace('/shift')} />
+      <IconBtn n="close" label={t({ en: 'Leave', tr: 'Çık' })} onPress={() => router.replace('/shift')} />
       <View style={{ flex: 1 }}><Bar p={left} color={left > 0.5 ? C.green : left > 0.25 ? C.gold : C.red} /></View>
       <T b>{g + 1}/{guests.length}</T>
     </View>
@@ -137,14 +137,14 @@ function Shift() {
     const last = served.current[g];
     const happy = phase === 'reply' && last.score >= 0.85;
     const says: L = phase === 'order' ? LINES[guest.line](drink)
-      : last.left ? { en: 'I can’t wait any longer. Bye!', tr: 'Daha fazla bekleyemem. Hoşça kal!' }
+      : last.left ? { en: 'I have to run. Next time!', tr: 'Kaçmam lazım. Bir dahaki sefere!' }
         : happy ? { en: 'Wow, that’s delicious!', tr: 'Harika olmuş, ellerine sağlık!' }
           : last.score >= 0.55 ? { en: 'Not bad, thanks.', tr: 'Fena değil, teşekkürler.' }
-            : { en: 'Hmm. This isn’t what I ordered.', tr: 'Hmm. Ben bunu istememiştim.' };
+            : { en: 'Hmm. That tastes a bit odd.', tr: 'Hmm. Tadı biraz garip olmuş.' };
     return (
       <Page top={top} bottom={phase === 'order'
-        ? <Btn label={t({ en: 'Take the order', tr: 'Siparişi al' })} onPress={() => setPhase('work')} />
-        : <Btn label={t(g + 1 < guests.length ? { en: 'Next customer', tr: 'Sıradaki müşteri' } : { en: 'Finish shift', tr: 'Vardiyayı bitir' })} color={C.green} dark={C.greenD} onPress={nextGuest} />}>
+        ? <Btn label={t({ en: 'Make it', tr: 'Hemen yapıyorum' })} onPress={() => setPhase('work')} />
+        : <Btn label={t(g + 1 < guests.length ? { en: 'Next friend', tr: 'Sıradaki arkadaş' } : { en: 'Finish', tr: 'Bitir' })} color={C.green} dark={C.greenD} onPress={nextGuest} />}>
         <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 6 }}>
           <Card style={{ paddingHorizontal: 22 }}><T b s={23} center>{t(says)}</T></Card>
           <View style={{ width: 22, height: 22, backgroundColor: '#fff', transform: [{ rotate: '45deg' }], marginTop: -18 }} />

@@ -1,6 +1,7 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { SlideIn } from '../../ui/slide-in';
 import { findLesson, type LESSONS } from '../../lib/course';
 import { isUnlocked, starsFor, type Gain, type Goal } from '../../lib/game';
 import { sfx } from '../../lib/sfx';
@@ -102,12 +103,13 @@ function Player({ lesson }: { lesson: (typeof LESSONS)[number] }) {
         )
       }>
       {step.k === 'info' ? (
-        <View style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 14 }}>
-          <ArtView art={step.art} size={250} />
+        <SlideIn key={i} onSwipeUp={next} style={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 14 }}>
+          <ArtView art={step.art} size={270} />
           <T b s={28} center>{t(step.title)}</T>
           <T s={19} c={C.soft} center>{t(step.body)}</T>
-        </View>
-      ) : <StepView key={`${i}-${tries}`} step={step} onDone={onDone} />}
+          <T b s={15} c={C.offInk} center style={{ marginTop: 10 }}>{t({ en: 'Swipe up to go on', tr: 'Devam etmek için yukarı kaydır' })}</T>
+        </SlideIn>
+      ) : <SlideIn key={`${i}-${tries}`} style={{ flexGrow: 1 }}><StepView step={step} onDone={onDone} /></SlideIn>}
     </Page>
   );
 }

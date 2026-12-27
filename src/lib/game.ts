@@ -64,9 +64,9 @@ const POOL: Goal[] = [
   { id: 'x50', kind: 'xp', n: 50, text: { en: 'Earn 50 XP', tr: '50 XP kazan' } },
   { id: 'q4', kind: 'quiz', n: 4, text: { en: 'Answer 4 questions right', tr: '4 soruyu doğru cevapla' } },
   { id: 'sh2', kind: 'shot', n: 2, shift: true, text: { en: 'Pull 2 perfect shots', tr: '2 kusursuz shot çek' } },
-  { id: 'c3', kind: 'serve', n: 3, shift: true, text: { en: 'Serve 3 customers', tr: '3 müşteriye servis yap' } },
-  { id: 'h2', kind: 'happy', n: 2, shift: true, text: { en: 'Make 2 customers very happy', tr: '2 müşteriyi çok mutlu et' } },
-  { id: 'sf', kind: 'shift', n: 1, shift: true, text: { en: 'Finish a shift', tr: 'Bir vardiya tamamla' } },
+  { id: 'c3', kind: 'serve', n: 3, shift: true, text: { en: 'Make coffee for 3 friends', tr: '3 arkadaşına kahve yap' } },
+  { id: 'h2', kind: 'happy', n: 2, shift: true, text: { en: 'Make 2 friends very happy', tr: '2 arkadaşını çok mutlu et' } },
+  { id: 'sf', kind: 'shift', n: 1, shift: true, text: { en: 'Host a coffee hour', tr: 'Bir kahve saati yap' } },
 ];
 
 /** Three goals, one of each kind, fixed for the day. Shift goals only appear once shifts are open. */
@@ -115,7 +115,7 @@ export const starsFor = (avg: number) => (avg >= 0.9 ? 3 : avg >= 0.65 ? 2 : 1);
 
 export const RANKS: { xp: number; name: L }[] = [
   { xp: 0, name: { en: 'Trainee', tr: 'Çırak' } },
-  { xp: 100, name: { en: 'Bar hand', tr: 'Bar yardımcısı' } },
+  { xp: 100, name: { en: 'Home brewer', tr: 'Ev baristası' } },
   { xp: 250, name: { en: 'Barista', tr: 'Barista' } },
   { xp: 500, name: { en: 'Senior barista', tr: 'Kıdemli barista' } },
   { xp: 900, name: { en: 'Head barista', tr: 'Baş barista' } },

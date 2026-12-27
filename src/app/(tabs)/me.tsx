@@ -13,8 +13,8 @@ export default function Me() {
   const stats: [string, string | number][] = [
     [t({ en: 'Stars', tr: 'Yıldız' }), `${stars}/${LESSONS.length * 3}`],
     [t({ en: 'Best streak', tr: 'En uzun seri' }), save.bestStreak],
-    [t({ en: 'Customers served', tr: 'Servis yapılan müşteri' }), save.served],
-    [t({ en: 'Best shift', tr: 'En iyi vardiya' }), `${save.bestShift}%`],
+    [t({ en: 'Coffees for friends', tr: 'Arkadaşlara yapılan kahve' }), save.served],
+    [t({ en: 'Best coffee hour', tr: 'En iyi kahve saati' }), `${save.bestShift}%`],
   ];
   const toggle = (label: string, value: boolean, set: (v: boolean) => void, note?: string) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -29,7 +29,7 @@ export default function Me() {
         <Card style={{ gap: 6 }}>{stats.map(([a, b]) => <View key={a} style={{ flexDirection: 'row' }}><T style={{ flex: 1 }}>{a}</T><T b>{b}</T></View>)}</Card>
         <Card style={{ gap: 14 }}>
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            {(['tr', 'en'] as const).map((l) => <Btn key={l} small label={l === 'tr' ? 'Türkçe' : 'English'} onPress={() => setLang(l)} style={{ flex: 1 }} color={lang === l ? C.teal : '#fff'} dark={lang === l ? C.tealD : C.line} ink={lang === l ? '#fff' : C.ink} />)}
+            {(['tr', 'en'] as const).map((l) => <Btn key={l} small label={l === 'tr' ? 'Türkçe' : 'English'} onPress={() => setLang(l)} style={{ flex: 1 }} color={lang === l ? C.caramel : '#fff'} dark={lang === l ? C.caramelD : C.line} ink={lang === l ? '#fff' : C.ink} />)}
           </View>
           {toggle(t({ en: 'Sound', tr: 'Ses' }), save.sound, (sound) => patch({ sound }))}
           {toggle(t({ en: 'Unlock everything', tr: 'Her şeyi aç' }), save.unlockAll, (unlockAll) => patch({ unlockAll }), t({ en: 'For beta testing', tr: 'Beta testi için' }))}
