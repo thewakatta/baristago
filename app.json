@@ -28,7 +28,12 @@
     },
     "plugins": [
       "expo-localization",
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
       "expo-font"
     ],
     "scheme": "baristago",

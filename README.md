@@ -15,4 +15,12 @@ npm run typecheck
 npm run build      # web build in dist/
 ```
 
-`.eas/workflows/deploy-web.yml` publishes to expo.app on every push to `main`, once the repository is linked to an Expo project.
+## Publish
+
+```
+npm run build && npx eas-cli@latest deploy --prod --non-interactive
+```
+
+This updates https://baristago.expo.app. `.eas/workflows/deploy-web.yml` does the same on every push to `main`, once the GitHub repository is connected in the Expo project settings.
+
+Keep `asyncRoutes` off in `app.json`: Expo's hosting doesn't serve the `[id]-….js` file it creates, and lessons then fail to open.
